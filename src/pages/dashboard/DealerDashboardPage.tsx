@@ -43,6 +43,7 @@ import {
   type DealerLeadRecord,
   type DealerPipelineStage,
   type LatchedListingCopy,
+  type OwnerListingRecord,
 } from '@/data/dashboardDemoData';
 import {
   DashboardLayout,

@@ -38,6 +38,7 @@ import {
 import { LegalStatusBadge } from '@/components/ui/LegalStatusBadge';
 import {
   INITIAL_ADMIN_AUDIT_LOGS,
+  INITIAL_LATCH_REQUESTS,
   type OwnerListingStatus,
 } from '@/data/dashboardDemoData';
 import { DEMO_PROJECTS } from '@/data/demoProjects';
@@ -129,7 +130,15 @@ export function AdminDashboardPage() {
 
   const [locations, setLocations] = useState<string[]>([...JAIPUR_POPULAR_LOCALITIES]);
   const [newLocationInput, setNewLocationInput] = useState('');
-  const [auditLogs, setAuditLogs] = useState([...INITIAL_ADMIN_AUDIT_LOGS]);
+  const [auditLogs, setAuditLogs] = useState<
+    Array<{
+      id: string;
+      actor: string;
+      action: string;
+      target: string;
+      timestamp: string;
+    }>
+  >(() => INITIAL_ADMIN_AUDIT_LOGS.map((entry) => ({ ...entry })));
   const [complaints, setComplaints] = useState([
     {
       id: 'cmp-1',
